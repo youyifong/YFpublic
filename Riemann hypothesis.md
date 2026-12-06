@@ -12,7 +12,7 @@ Study notes on ["How Claude Solved the Riemann Hypothesis"](https://www.youtube.
 | 2 | [The sum over all whole numbers equals a product over the primes](#2-the-sum-over-all-whole-numbers-equals-a-product-over-the-primes) | What does zeta have to do with the primes? |
 | 3 | [Analytic continuation extends zeta past where the sum converges](#3-analytic-continuation-extends-zeta-past-where-the-sum-converges) | How is zeta defined where the sum diverges? |
 | 4 | [A zero of zeta is not where a factor equals zero](#4-a-zero-of-zeta-is-not-where-a-factor-equals-zero) | If the product is never zero, where are the zeros? |
-| 5 | [Each zero adds one wave to a smooth curve](#5-each-zero-adds-one-wave-to-a-smooth-curve) | What do the zeros do to the count of primes? |
+| 5 | [The prime staircase is a straight line minus one wave per zero](#5-the-prime-staircase-is-a-straight-line-minus-one-wave-per-zero) | What do the zeros do to the count of primes? |
 | 6 | [Zeros appear because they are where the prime-encoding function blows up](#6-zeros-appear-because-they-are-where-the-prime-encoding-function-blows-up) | Why do the zeros show up in that formula? |
 | 7 | [Zeros on the line Re = 1/2 keep every wave small](#7-zeros-on-the-line-re--12-keep-every-wave-small) | Why does it matter where the zeros are? |
 | 8 | [Where the video simplifies](#8-where-the-video-simplifies) | What did the video gloss over? |
@@ -32,13 +32,63 @@ $$n^{-s} = n^{-a} \cdot e^{-ib\ln n}$$
 
 With $b = 0$ every arrow points the same way. Give $s$ an imaginary part and every arrow rotates, each at its own speed (3 turns faster than 2, 4 faster than 3), so the chain curls up. The end of the chain is $\zeta(s)$. A **zero** is a value of $s$ where the chain lands back where it started.
 
+The video shows this in two steps, and the two pictures draw different things.
+
+**Step 1: one value of $s$ gives one chain.**
+
 ![Frame from the video at 3:01: the input s in the complex plane and the chain of arrows ending at zeta(s)](riemann-zeta-arrows-video.png)
 
 *Frame from the video at 3:01 (Sohil Rathi).*
 
 - **Lower left, the input:** the point $s$ in the complex plane. The yellow segment is its real part $a$ and the short purple segment is its imaginary part $b$.
-- **Center, the output:** the arrows $1/1^s, 1/2^s, 1/3^s, \ldots$ placed tip to tail. The first arrow has length 1 and points right. Because $b$ is not zero, each later arrow is turned a little more than the one before, so the chain curls into a spiral.
-- **Cyan dot:** where the chain ends up, which is the value $\zeta(s)$. Moving $s$ in the left picture moves this dot.
+- **Center, the output:** the arrows $1/1^s, 1/2^s, 1/3^s, \ldots$ placed tip to tail. The first arrow always runs from 0 to 1. Because $b$ is not zero, each later arrow is turned a little more than the one before, so the chain curls into a spiral.
+- **Cyan dot:** where the chain ends up, which is the value $\zeta(s)$ for this one $s$.
+
+**Step 2: move $s$ and follow only the cyan dot.**
+
+![Frame from the video at 3:20: s climbs the line Re = 1/2 while the path of zeta(s) passes through 0 again and again](riemann-zeta-path-through-zero-video.png)
+
+*Frame from the video at 3:20 (Sohil Rathi).*
+
+- **Left, the input:** $s$ now climbs the dashed line where the real part is $\tfrac12$.
+- **Right, the output:** the chain is no longer drawn. Only its endpoint, the cyan dot, is kept, and the cyan curve is the trail it leaves as $s$ climbs. The bright loop is the most recent stretch.
+- **Each pass through 0 is a zero.** Every time the trail goes through the point marked 0, the chain for that $s$ has landed back where it started, and the height of $s$ at that moment gets a pink dot. The four dots here are the first four zeros, at heights 14.13, 21.02, 25.01 and 30.42.
+
+The white chain and the cyan curve are not the same path. Each point on the cyan curve is the end of a different chain, one for each height of $s$. Every chain starts by going from 0 to 1, but the curve only records where the chains end, so it has no reason to pass through 1.
+
+**Step 3: the chain itself at a zero.** (Drawn for these notes; the video does not show this.)
+
+![The chain of arrows for an s that is not a zero and for the first zero: both wind outward around zeta(s)](riemann-chain-at-zero.png)
+
+Each panel draws the first 150 arrows for one $s$ on the line with real part $\tfrac12$. The color runs from dark blue for arrow 1 to light blue for arrow 150, so the order of the arrows can be followed outward.
+
+- **The chain does not stop.** A chain that curls inward and comes to rest, as in step 1, needs the real part of $s$ to be greater than 1, and no zero lives there. On this line the arrows shrink too slowly (arrow $n$ has length $1/\sqrt{n}$). After a few jagged steps the chain winds outward in an ever-wider spiral.
+- **The spiral has a fixed center, and the center is $\zeta(s)$.** This is the continued zeta of section 3. Precisely, for real part greater than 0,
+  $$\zeta(s) = \lim_{N \to \infty}\left(\sum_{n=1}^{N} \frac{1}{n^s} - \frac{N^{1-s}}{1-s}\right)$$
+  The subtracted term is the circling motion, with radius $\sqrt{N}/|1-s|$. What is left over is the center.
+- **Left, not a zero:** $s = \tfrac12 + 10i$. The chain circles the point $1.54 - 0.12i$, away from its start.
+- **Right, the first zero:** $s = \tfrac12 + 14.1347i$. The chain circles the point 0, which is its own starting point.
+
+So "the chain lands back where it started" is shorthand. At a zero the chain never comes to rest at 0. The point it winds around is 0.
+
+**Why the tip moves away from 0 in the right panel, even though $\zeta(s) = 0$.** The tip of the chain is the partial sum $1 + 1/2^s + \cdots + 1/N^s$, not $\zeta(s)$. On this line the sum diverges, so the tip never settles anywhere, at a zero or otherwise.
+
+- **Where the widening loops come from.** Arrow $n$ has length $1/\sqrt{n}$ and is turned by only about $14.13/n$ from the arrow before it. Many short arrows, each turned slightly, trace an arc of a circle whose radius is length divided by turn, $\sqrt{n}/14.13$. That radius grows with $n$.
+- **The partial sum is a fixed part plus a circling part.**
+  $$\sum_{n=1}^{N} \frac{1}{n^s} \;\approx\; \underbrace{\zeta(s)}_{\text{fixed center}} \;+\; \underbrace{\frac{N^{1-s}}{1-s}}_{\text{circling, radius } \sqrt{N}/|1-s|}$$
+  At the first zero the fixed part is 0, so the tip is the circling part alone. It loops around 0 at a distance of about $\sqrt{N}/14.1$.
+
+| Arrows $N$ | Distance of the tip from 0 | After subtracting the circling part |
+|---:|---:|---:|
+| 10 | 0.247 | 0.161 |
+| 150 | 0.868 | 0.041 |
+| 1,000 | 2.236 | 0.016 |
+| 10,000 | 7.071 | 0.005 |
+| 100,000 | 22.358 | 0.002 |
+
+The middle column grows without limit. The last column goes to 0, and that limit is what "$\zeta(s) = 0$" means. In the left panel the same subtraction leaves $1.54 - 0.12i$.
+
+Section 3 shows the same structure with a geometric series. At $x = 2$ the partial sums of $1 + x + x^2 + \cdots$ are $1, 3, 7, 15, \ldots$, which equal $-1 + 2^{N+1}$: a fixed part, $-1$, plus a runaway part. The continued value $\frac{1}{1-x} = -1$ is the fixed part, and the partial sums never approach it. The zeta chain behaves the same way, except that its runaway part circles instead of heading off in one direction.
 
 > **The one rule to carry forward:** $x^{a+bi} = x^a \cdot e^{ib\ln x}$. Real part: how big. Imaginary part: how much it rotates. The same rule explains the arrows here and the waves in section 5.
 
@@ -91,9 +141,15 @@ $$1 + x + x^2 + x^3 + \cdots = \frac{1}{1-x}$$
 
 The left side only makes sense for $|x| < 1$. The right side works everywhere except $x = 1$. At $x = 2$ the series runs off to infinity, yet $\frac{1}{1-x}$ calmly gives $-1$. The formula carries the function past where the series converges.
 
-**The extension is not a choice.** An analytic function (one with a complex derivative wherever it is defined) is pinned down everywhere by its values on any small region. So there is at most one way to extend zeta, and $\zeta(s)$ has a definite value even where the sum diverges.
+**The extension is not a choice.** An analytic function (one with a complex derivative wherever it is defined) is pinned down everywhere by its values on any small region. So there is at most one extended function, and $\zeta(s)$ has a definite value even where the sum diverges.
 
-### Two formulas carry zeta across the whole plane
+**One function, many formulas.** What is unique is the function, not the way of writing it. The same function can have several formulas, each valid on its own region, and wherever two of them apply they must give the same number. The geometric example already has a second formula: for $|x| > 1$,
+
+$$\frac{1}{1-x} = -\frac{1}{x} - \frac{1}{x^2} - \frac{1}{x^3} - \cdots$$
+
+At $x = 2$ this gives $-\left(\tfrac12 + \tfrac14 + \tfrac18 + \cdots\right) = -1$, the same value as before. The series in powers of $x$ and the series in powers of $1/x$ are two descriptions of one function, each usable on a different region.
+
+### Two formulas compute that one extension, each on its own region
 
 **The alternating series reaches $\text{Re}(s) > 0$.** Subtracting twice the even terms from the sum flips their signs, and the even terms add up to $2^{-s}\zeta(s)$:
 
@@ -112,6 +168,13 @@ If $\text{Re}(s) < 0$ then $\text{Re}(1 - s) > 1$, so the $\zeta(1-s)$ on the ri
 | $\text{Re}(s) > 1$ | The original sum, or the Euler product |
 | $0 < \text{Re}(s) \le 1$ | $\eta(s) / (1 - 2^{1-s})$ |
 | $\text{Re}(s) \le 0$ | The functional equation, from $\zeta(1-s)$ |
+
+These are not two competing extensions. The table lists three ways of computing the same function, and where two of them apply they agree. For example, $s = \tfrac14$ lies in the strip, so both continuation formulas work there:
+
+| Route to $\zeta(\tfrac14)$ | Calculation | Result |
+|---|---|---:|
+| Alternating series | $\eta(\tfrac14) / (1 - 2^{3/4}) = 0.554487 / (-0.681793)$ | $-0.813278$ |
+| Functional equation | $2^{1/4}\,\pi^{-3/4}\,\sin(\tfrac{\pi}{8})\,\Gamma(\tfrac34)\,\zeta(\tfrac34)$, with $\zeta(\tfrac34) = -3.441285$ | $-0.813278$ |
 
 The extended function is finite everywhere except $s = 1$, where it has a pole. That pole is the harmonic series from the bonus in section 2.
 
@@ -175,7 +238,7 @@ Sanity check: step 2 at $s = -1$ gives $\frac{x}{(1+x)^2} \to \tfrac14$, so $\ze
 
 ---
 
-## 5. Each zero adds one wave to a smooth curve
+## 5. The prime staircase is a straight line minus one wave per zero
 
 Sections 2 and 4 gave two facts: zeta is built from the primes, and it has zeros in the strip. The **explicit formula** joins them. This section states the formula and shows what it does. Section 6 says where it comes from.
 
@@ -211,13 +274,24 @@ So $\psi(10) = 7.832$. Numbers like 6 and 10 give no step because they mix two d
 
 Nothing is lost by switching: the steps of $\psi$ still show where every prime is.
 
+**The staircase up to 30:**
+
+![The staircase psi(x) for x up to 30, with the line y = x](riemann-psi-staircase.png)
+
+- **The tick marks are the steps.** There are 16 of them up to 30: the ten primes, and the prime powers 4, 8, 9, 16, 25, 27 (written as $2^2$, $2^3$, $3^2$, $2^4$, $5^2$, $3^3$).
+- **Step heights differ.** A prime $p$ gives a step of $\ln p$, so the steps get taller as the primes get larger: $\ln 2 = 0.69$ at 2, but $\ln 23 = 3.14$ at 23. A prime power gives only the small step of its base prime, such as $\ln 2$ at 16.
+- **The staircase climbs at the same slope as the dashed line $y = x$, a little below it.** Taller steps make up for longer flat stretches. It ends at $\psi(30) = 28.48$.
+- **The orange line is $y = x$ with the correction terms.** It is $x - \ln(2\pi) - \tfrac12\ln(1 - 1/x^2)$, the explicit formula below with the sum over zeros left out. The first correction lowers the line by a constant $\ln(2\pi) = 1.84$. The second is tiny: it raises the line by 0.14 at $x = 2$ and by 0.0006 at $x = 30$. This line runs through the middle of the steps.
+
+The gap between the staircase and the orange line is what the zeros account for.
+
 ### The explicit formula
 
 Riemann found it and von Mangoldt proved it:
 
 $$\psi(x) = x - \sum_{\rho} \frac{x^\rho}{\rho} - \ln(2\pi) - \tfrac12 \ln\!\left(1 - \frac{1}{x^2}\right)$$
 
-- $x$ is the smooth curve.
+- $x$ is the straight line $y = x$, the smooth trend that $\psi$ follows.
 - The sum runs over every nontrivial zero $\rho$; **each zero gives one term, and that term is a wave.**
 - The last two pieces are small corrections. (The final one is what the trivial zeros contribute.)
 
@@ -266,17 +340,27 @@ Two things to notice in the right panel:
 - **The wave grows.** Its size is $2\sqrt{x}/14.14$, the dashed curve.
 - **The wave stretches.** The angle depends on $\ln x$, so one full turn takes a fixed ratio of $x$, a factor of $e^{2\pi/14.13} \approx 1.56$. The crests get farther apart as $x$ grows.
 
-The explicit formula subtracts this wave from the smooth curve, then does the same for every other pair.
+The explicit formula subtracts this wave from the straight line, then does the same for every other pair.
 
 Low zeros make slow, large waves. Higher zeros wiggle faster and are smaller (you divide by $|\rho|$), so they supply the fine detail. It works like a Fourier series whose frequencies are the zeros.
 
-**What the rebuild looks like (x from 2 to 30):**
+### The waves rebuild the staircase
 
-| Zeros used | Result |
-|---|---|
-| 0 | Just the straight line $x$ |
-| 3 | A wobbly ramp that roughly follows the steps |
-| 100 | Sharp jumps at 2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 29 |
+Each colored line is the explicit formula with the sum cut off after a number of pairs of zeros. The true staircase is the wide gray track underneath.
+
+![The staircase psi(x) rebuilt from the explicit formula using 0, 1, 10 and 100 pairs of zeros](riemann-psi-rebuild.png)
+
+| Pairs of zeros used | Line color | What the formula gives (x up to 30) |
+|---:|---|---|
+| 0 | green | The straight line with the correction terms, the orange line of the staircase figure above. It cuts through the middle of the steps. |
+| 1 | orange | The line with one wave subtracted, the wave drawn above for the first zero. It already leans toward the longer flat stretches. |
+| 10 | blue | A wobbly staircase. The larger steps, such as those at 11, 13, 19 and 23, are recognizable. |
+| 100 | dark blue | Sharp jumps at all 16 places: 2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 29. |
+
+Two things to notice:
+
+- **No wave knows where a prime is.** Each one is a smooth cosine in $\ln x$. The steps appear only where many waves line up and reinforce each other, and the flat stretches are where they cancel.
+- **The ripples next to each jump are from cutting the sum off.** They narrow as more zeros are added. With every zero included the formula matches the staircase exactly, passing through the midpoint of each jump.
 
 ---
 
@@ -323,6 +407,6 @@ Combined with the conjugate pairs of section 5, a zero off the line would come i
 ## 8. Where the video simplifies
 
 - **Convergence.** The sum and the Euler product only hold for $\text{Re}(s) > 1$. The zeros sit where both fail, so the bridge from zeros to the staircase needs the explicit formula, not just the product.
-- **The spiral near 2:58.** The chain of arrows on the line $\text{Re}(s) = \tfrac12$ is a loose picture. The raw sum does not converge there, so its endpoint only reaches $\zeta(s)$ if computed with a continued version such as $\eta$.
+- **The spiral near 2:58.** The chain of arrows on the line $\text{Re}(s) = \tfrac12$ is a loose picture. The raw sum does not converge there, so its endpoint only reaches $\zeta(s)$ if computed with a continued version such as $\eta$. Step 3 of section 1 draws what the raw chain does instead.
 - **"Within about a thousand."** $\sqrt{x}$ sets the scale, but the proven bound under the hypothesis is about $\sqrt{x}\,(\ln x)^2$.
 - **Zeros below 1/2.** The "one zero off the line breaks the ceiling" argument needs the symmetry of the zeros, which the video leaves out.
