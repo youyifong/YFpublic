@@ -32,6 +32,14 @@ $$n^{-s} = n^{-a} \cdot e^{-ib\ln n}$$
 
 With $b = 0$ every arrow points the same way. Give $s$ an imaginary part and every arrow rotates, each at its own speed (3 turns faster than 2, 4 faster than 3), so the chain curls up. The end of the chain is $\zeta(s)$. A **zero** is a value of $s$ where the chain lands back where it started.
 
+![Frame from the video at 3:01: the input s in the complex plane and the chain of arrows ending at zeta(s)](riemann-zeta-arrows-video.png)
+
+*Frame from the video at 3:01 (Sohil Rathi).*
+
+- **Lower left, the input:** the point $s$ in the complex plane. The yellow segment is its real part $a$ and the short purple segment is its imaginary part $b$.
+- **Center, the output:** the arrows $1/1^s, 1/2^s, 1/3^s, \ldots$ placed tip to tail. The first arrow has length 1 and points right. Because $b$ is not zero, each later arrow is turned a little more than the one before, so the chain curls into a spiral.
+- **Cyan dot:** where the chain ends up, which is the value $\zeta(s)$. Moving $s$ in the left picture moves this dot.
+
 > **The one rule to carry forward:** $x^{a+bi} = x^a \cdot e^{ib\ln x}$. Real part: how big. Imaginary part: how much it rotates. The same rule explains the arrows here and the waves in section 5.
 
 ---
