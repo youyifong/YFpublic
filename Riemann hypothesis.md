@@ -36,12 +36,11 @@ The video shows this in two steps, and the two pictures draw different things.
 
 **Step 1: one value of $s$ gives one chain.**
 
-![Frame from the video at 3:01: the input s in the complex plane and the chain of arrows ending at zeta(s)](riemann-zeta-arrows-video.png)
+![Frame from the video at 3:01, cropped: the chain of arrows for one s, ending at zeta(s)](riemann-zeta-arrows-video.png)
 
-*Frame from the video at 3:01 (Sohil Rathi).*
+*Frame from the video at 3:01, cropped (Sohil Rathi).*
 
-- **Lower left, the input:** the point $s$ in the complex plane. The yellow segment is its real part $a$ and the short purple segment is its imaginary part $b$.
-- **Center, the output:** the arrows $1/1^s, 1/2^s, 1/3^s, \ldots$ placed tip to tail. The first arrow always runs from 0 to 1. Because $b$ is not zero, each later arrow is turned a little more than the one before, so the chain curls into a spiral.
+- **White chain:** the arrows $1/1^s, 1/2^s, 1/3^s, \ldots$ placed tip to tail. The first arrow always runs from 0 to 1. Because $b$ is not zero, each later arrow is turned a little more than the one before, so the chain curls into a spiral.
 - **Cyan dot:** where the chain ends up, which is the value $\zeta(s)$ for this one $s$.
 
 **Step 2: move $s$ and follow only the cyan dot.**
@@ -50,7 +49,7 @@ The video shows this in two steps, and the two pictures draw different things.
 
 *Frame from the video at 3:20 (Sohil Rathi).*
 
-- **Left, the input:** $s$ now climbs the dashed line where the real part is $\tfrac12$.
+- **Left, the input:** the point $s$ in the complex plane, shown as a white dot, climbs the dashed line where the real part is $\tfrac12$.
 - **Right, the output:** the chain is no longer drawn. Only its endpoint, the cyan dot, is kept, and the cyan curve is the trail it leaves as $s$ climbs. The bright loop is the most recent stretch.
 - **Each pass through 0 is a zero.** Every time the trail goes through the point marked 0, the chain for that $s$ has landed back where it started, and the height of $s$ at that moment gets a pink dot. The four dots here are the first four zeros, at heights 14.13, 21.02, 25.01 and 30.42.
 
