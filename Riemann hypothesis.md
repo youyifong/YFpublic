@@ -346,16 +346,16 @@ Low zeros make slow, large waves. Higher zeros wiggle faster and are smaller (yo
 
 ### The waves rebuild the staircase
 
-Each colored line is the explicit formula with the sum cut off after a number of pairs of zeros. The true staircase is the wide gray track underneath.
+Each line is the explicit formula with the sum cut off after a number of pairs of zeros. The orange line uses no zeros. The blue lines use 1, 10 and 100 pairs, darker for more zeros. The true staircase is the wide gray track underneath.
 
 ![The staircase psi(x) rebuilt from the explicit formula using 0, 1, 10 and 100 pairs of zeros](riemann-psi-rebuild.png)
 
-| Pairs of zeros used | Line color | What the formula gives (x up to 30) |
+| Pairs of zeros used | Line color | What the formula gives (x up to 10) |
 |---:|---|---|
-| 0 | green | The straight line with the correction terms, the orange line of the staircase figure above. It cuts through the middle of the steps. |
-| 1 | orange | The line with one wave subtracted, the wave drawn above for the first zero. It already leans toward the longer flat stretches. |
-| 10 | blue | A wobbly staircase. The larger steps, such as those at 11, 13, 19 and 23, are recognizable. |
-| 100 | dark blue | Sharp jumps at all 16 places: 2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 29. |
+| 0 | orange | The straight line with the correction terms, the same orange line as in the staircase figure above. It cuts through the middle of the steps. |
+| 1 | light blue | The line with one wave subtracted, the wave drawn above for the first zero. It already flattens near the long flat stretch from 5 to 7. |
+| 10 | medium blue | A wobbly staircase. The tall steps at 3, 5 and 7 are clear, and the small ones at 4 and 8 are starting to show. |
+| 100 | dark blue | Sharp jumps at all 7 places: 2, 3, 4, 5, 7, 8, 9. The same holds further out, at 11, 13, 16, 17, 19, 23, 25, 27, 29. |
 
 Two things to notice:
 
